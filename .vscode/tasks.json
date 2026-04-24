@@ -1,0 +1,59 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Run Django Server",
+			"type": "shell",
+			"command": "python manage.py runserver",
+			"isBackground": true,
+			"group": "run"
+		},
+		{
+			"label": "Run Django Server",
+			"type": "shell",
+			"command": "C:/Users/ADMIN/AppData/Local/Programs/Python/Python314/python.exe manage.py runserver",
+			"isBackground": true,
+			"group": "run"
+		},
+		{
+			"label": "Fix Product Media Paths",
+			"type": "shell",
+			"command": "d:\\ADMIN\\Documents\\ShopManagement-master - Copy\\.venv-1\\Scripts\\python.exe d:\\ADMIN\\Documents\\ShopManagement-master - Copy\\ShopManagement-master\\scripts\\fix_product_media_paths.py",
+			"isBackground": false,
+			"problemMatcher": [
+				"$msCompile"
+			]
+		},
+		{
+			"label": "Fix Product Media Paths",
+			"type": "shell",
+			"command": "cmd",
+			"args": [
+				"/c",
+				"\"d:\\ADMIN\\Documents\\ShopManagement-master - Copy\\.venv-1\\Scripts\\python.exe\" \"d:\\ADMIN\\Documents\\ShopManagement-master - Copy\\ShopManagement-master\\scripts\\fix_product_media_paths.py\""
+			],
+			"isBackground": false,
+			"problemMatcher": [
+				"$msCompile"
+			]
+		},
+		{
+			"label": "Fix Product Media Paths",
+			"type": "shell",
+			"command": "cmd /c \"\"d:\\ADMIN\\Documents\\ShopManagement-master - Copy\\.venv-1\\Scripts\\python.exe\" \"d:\\ADMIN\\Documents\\ShopManagement-master - Copy\\ShopManagement-master\\scripts\\fix_product_media_paths.py\"\"",
+			"isBackground": false,
+			"problemMatcher": [
+				"$msCompile"
+			]
+		},
+		{
+			"label": "Fix Product Media Paths",
+			"type": "shell",
+			"command": "cmd /c cd /d \"d:\\ADMIN\\Documents\\ShopManagement-master - Copy\\ShopManagement-master\" && \".venv-1\\Scripts\\python.exe\" scripts\\fix_product_media_paths.py",
+			"isBackground": false,
+			"problemMatcher": [
+				"$msCompile"
+			]
+		}
+	]
+}

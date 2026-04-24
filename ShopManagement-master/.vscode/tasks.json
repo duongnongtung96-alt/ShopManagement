@@ -1,0 +1,21 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Run Django Server",
+			"type": "shell",
+			"command": "python manage.py runserver",
+			"isBackground": true,
+			"group": "run"
+		},
+		{
+			"label": "Fix Product Media Paths",
+			"type": "shell",
+			"command": "d:\\ADMIN\\Documents\\ShopManagement-master - Copy\\.venv-1\\Scripts\\python.exe scripts\\fix_product_media_paths.py",
+			"isBackground": false,
+			"problemMatcher": [
+				"$msCompile"
+			]
+		}
+	]
+}

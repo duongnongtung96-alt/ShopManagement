@@ -1,0 +1,83 @@
+{% extends 'base/navbar.html' %}
+{% load static %}
+
+{% block title_extend %}Chi Tiết Đơn Hàng{% endblock %}
+
+{% block head_extend %}
+        <link rel="stylesheet" href="{% static 'css/orderdetails.css' %}">
+{% endblock %}
+
+{% block content %}
+        <div class="container-fluid mt-5 pt-3">
+            <section id="header">
+                <h1 class="text-light pl-5">Đơn Hàng <i class="fas fa-scroll"></i></h1>
+                <hr class="my-4 border-light">
+            </section>
+
+            <section id="products_list">
+                <div class="row justify-content-center my-5">
+                    <div class="col-md-8 col-12">
+                        {% for item in order_items %}
+                            <div class="row order-item my-1 p-2 rounded rounded-lg">
+                                <div class="col-md-2 col-12 text-center">
+                                    {% if item.product.product_image %}
+                                        <img src="{{ item.product.product_image.url }}" class="img-thumbnail img-responsive" alt="...">
+                                    {% else %}
+                                        <img src="{% static 'images/shop_logo.png' %}" class="img-thumbnail img-responsive" alt="...">
+                                    {% endif %}
+                                </div>
+                                <div class="col-1">
+                                    <p>#{{ item.product.product_id }}</p>
+                                </div>
+                                <div class="col-md-9 col-11">
+                                    <div class="row">
+                                        <div class="col-md-7 col-6.product_id.info">
+                                            <p class="font-weight-bold">{{ item.product.product_name }}</p>
+                                            <p>Giá mỗi cái: <span class="text-info">{{ item.product.sell_price }}</span></p>
+                                            <a href="/products/viewproduct/{{ item.product.product_id }}" class="btn btn-primary">Chi Tiết <i class="fas fa-info-circle"></i></a>
+                                        </div>
+                                        <div class="col-md-5 col-6.product_id.price">
+                                            <p>Số Lượng: <span class="text-primary font-weight-bold">{{ item.quantity }}</span></p>
+                                            <p>Tổng: <span class="text-info font-weight-bold">{{ item.total }}</span></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="col-md-3 ml-md-2 col-12 order-price rounded rounded-lg">
+                        <div class="col-12 card">
+                            <div class="card-body">
+                                <h5 class="card-title font-weight-bold h4">Trạng Thái:
+                                    {% if order.status == 'Confirmed' %}
+                                        <span class="text-success">Đã Xác Nhận</span>
+                                    {% elif order.status == 'Pending' %}
+                                        <span class="text-warning">Đang Chờ</span>
+                                    {% elif order.status == 'Canceled' %}
+                                        <span class="text-danger">Đã Hủy</span>
+                                    {% endif %}
+                                </h5>
+                                <hr class="my-4">
+                                <p class="card-text"><strong>Tổng số mặt hàng:</strong> {{ total_items }}</p>
+                                <p class="card-text"><strong>Tổng giá:</strong> <span class="text-danger h4">{{ order.total_price }}</span></p>
+
+                                {% if order.status != 'Canceled' %}
+                                    <div class="d-flex justify-content-between mt-3">
+                                        {% if user.is_superuser and order.status == 'Pending' %}
+                                            <a href="/products/orders/confirm/{{ order.order_id }}" class="btn btn-success">Xác Nhận <i class="fas fa-check"></i></a>
+                                        {% endif %}
+                                        {% if user.is_superuser %}
+                                            <a href="/products/orders/cancel/{{ order.order_id }}" class="btn btn-danger">Hủy <i class="fas fa-times"></i></a>
+                                        {% elif user.is_authenticated and order.user == user.username %}
+                                            <a href="/products/orders/cancel/{{ order.order_id }}" class="btn btn-danger">Hủy <i class="fas fa-times"></i></a>
+                                        {% endif %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+{% endblock %}
